@@ -1,12 +1,13 @@
-import { getSession } from "@/actions";
-import Link from "next/link";
-import { redirect } from "next/navigation";
+"use client";
 
-const PremiumPage = async () => {
-  const session = await getSession();
+import React from "react";
+import Link from "next/link";
+import { useAuth } from "@/lib/clientAuth";
+
+export default function PremiumPage() {
+  const { session } = useAuth();
 
   if (!session.isLoggedIn) {
-    // If not logged in, show a friendly message with a link to the login page
     return (
       <div className="notLogged">
         <h1>Premium content</h1>
@@ -22,9 +23,7 @@ const PremiumPage = async () => {
     return (
       <div className="notPremium">
         <h1>Only premium users can see the content!</h1>
-        <Link href="/profile">
-          Go to the profile page to upgrade to premium
-        </Link>
+        <Link href="/profile">Go to the profile page to upgrade to premium</Link>
       </div>
     );
   }
@@ -34,18 +33,18 @@ const PremiumPage = async () => {
       <h1>Welcome to the Premium Experience</h1>
       <p className="lead">Thanks for being a premium member! Here are your exclusive features and content.</p>
 
-      <div style={{ display: 'flex', gap: 20, marginTop: 24 }}>
-        <div style={{ padding: 16, background: '#fff', color: '#111', borderRadius: 8, width: 240 }}>
+      <div style={{ display: "flex", gap: 20, marginTop: 24 }}>
+        <div style={{ padding: 16, background: "#fff", color: "#111", borderRadius: 8, width: 240 }}>
           <h3>Exclusive Articles</h3>
           <p>Read in-depth guides and tutorials available only to premium users.</p>
         </div>
 
-        <div style={{ padding: 16, background: '#fff', color: '#111', borderRadius: 8, width: 240 }}>
+        <div style={{ padding: 16, background: "#fff", color: "#111", borderRadius: 8, width: 240 }}>
           <h3>Early Access</h3>
           <p>Get early access to new features and beta releases.</p>
         </div>
 
-        <div style={{ padding: 16, background: '#fff', color: '#111', borderRadius: 8, width: 240 }}>
+        <div style={{ padding: 16, background: "#fff", color: "#111", borderRadius: 8, width: 240 }}>
           <h3>Personalized Support</h3>
           <p>Priority support from our team when you need help.</p>
         </div>
@@ -61,6 +60,4 @@ const PremiumPage = async () => {
       </section>
     </div>
   );
-};
-
-export default PremiumPage;
+}

@@ -1,11 +1,13 @@
-import { logout } from "@/actions"
+"use client";
+
+import React from "react";
+import { useAuth } from "@/lib/clientAuth";
 
 const LogoutForm = () => {
+  const { logout } = useAuth();
   return (
-    <form action={logout}>
-      <button>logout</button>
-    </form>
-  )
-}
+    <button onClick={() => logout()}>logout</button>
+  );
+};
 
-export default LogoutForm
+export default LogoutForm;

@@ -1,8 +1,11 @@
-import { changePremium, changeUsername, getSession } from "@/actions";
-import { redirect } from "next/navigation";
+"use client";
 
-const ProfilePage = async () => {
-  const session = await getSession();
+import React, { useState } from "react";
+import { useAuth } from "@/lib/clientAuth";
+
+export default function ProfilePage() {
+  const { session, togglePremium, updateUsername } = useAuth();
+  const [name, setName] = useState(session.username ?? "");
 
   if (!session.isLoggedIn) {
     return (
@@ -23,16 +26,14 @@ const ProfilePage = async () => {
         Welcome, <b>{session.username}</b>
       </p>
       <span>You are a <b>{session.isPro ? "Premium" : "Free"}</b> user</span>
-      <form action={changePremium}>
-        <button>{session.isPro ? "Cancel" : "Buy"} Premium</button>
-      </form>
+      <div style={{ marginTop: 12 }}>
+        <button onClick={() => togglePremium()}>{session.isPro ? "Cancel" : "Buy"} Premium</button>
+      </div>
 
-      <form action={changeUsername}>
-        <input type="text" name="username" required placeholder={session.username} />
-        <button>Update</button>
-      </form>
+      <div style={{ marginTop: 12 }}>
+        <input value={name} onChange={(e) => setName(e.target.value)} type="text" name="username" required placeholder={session.username ?? ""} />
+        <button onClick={() => updateUsername(name)}>Update</button>
+      </div>
     </div>
   );
-};
-
-export default ProfilePage;
+}

@@ -1,19 +1,22 @@
-import { getSession } from "@/actions"
-import LoginForm from "@/components/loginForm"
-import { redirect } from "next/navigation"
+"use client";
 
-const LoginPage = async () => {  
-  const session = await getSession()
+import React, { useEffect } from "react";
+import LoginForm from "@/components/loginForm";
+import { useAuth } from "@/lib/clientAuth";
+import { useRouter } from "next/navigation";
 
-  if(session.isLoggedIn){
-    redirect("/")
-  }
+export default function LoginPage() {
+  const { session } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (session.isLoggedIn) router.push("/");
+  }, [session.isLoggedIn, router]);
+
   return (
     <div className="login">
       <h1>Welcome to the LoginPage</h1>
-      <LoginForm/>
+      <LoginForm />
     </div>
-  )
+  );
 }
-
-export default LoginPage
